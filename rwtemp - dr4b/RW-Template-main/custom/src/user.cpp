@@ -14,7 +14,7 @@
 // }
 
 // Modify autonomous, driver, or pre-auton code below
-int auton_selected = 7;
+int auton_selected = ;
 
 void runPreAutonomous() {
     // Initializing Robot Configuration. DO NOT REMOVE!
@@ -22,6 +22,7 @@ void runPreAutonomous() {
   
   // Calibrate inertial sensor
   inertial_sensor.calibrate();
+  lift.setPosition(0, degrees);
 
   // Wait for the Inertial Sensor to calibrate
   while (inertial_sensor.isCalibrating()) {
@@ -42,38 +43,37 @@ void runPreAutonomous() {
   } else {
     thread odom = thread(trackNoOdomWheel);
   }
-  resetChassis();
-  resetOdom();
 }
 
 void runAutonomous() {
+  
   switch(auton_selected) {
     case 1:
-    //side side, far pin, flat against toggle.
       awpauto();
       break;
     case 2:
-    //Side side, near pin, 45 degree turn.
-      rightauto();
+      closeallianceauto();
       break;  
     case 3:
-      leftauto();
+      closemidauto();
       break;
     case 4:
-      skillsauto();
+      farallianceauto();
       break; 
     case 5:
-      rightrush();
+      farmidauto();
       break;
     case 6:
-      leftrush();
+      skillsauto();
       break;
     case 7:
-      testauto();
+      closenoneauto();
       break;
     case 8:
+      testauto();
       break;
     case 9:
+      testauto2();
       break;
   }
 }
@@ -104,31 +104,31 @@ void printautos(){
   controller_1.Screen.print("Auton: %d - ",auton_selected);
   switch(auton_selected) {
     case 1:
-      controller_1.Screen.print("close auto        ");
+      controller_1.Screen.print("awp auto        ");
       break;
     case 2:
-      controller_1.Screen.print("far auto            ");
+      controller_1.Screen.print("close alliance auto            ");
       break;  
     case 3:
-      controller_1.Screen.print("left auto          ");
+      controller_1.Screen.print("close mid auto          ");
       break;
     case 4:
-      controller_1.Screen.print("skills auto             ");
+      controller_1.Screen.print("far alliance auto           ");
       break; 
     case 5:
-      controller_1.Screen.print("right rush             ");
+      controller_1.Screen.print("far mid auto             ");
       break;
     case 6:
-      controller_1.Screen.print("left rush               ");
+      controller_1.Screen.print("skills auto               ");
       break;
     case 7:
-      controller_1.Screen.print("test auto                  ");
+      controller_1.Screen.print("preload auto                  ");
       break;
     case 8:
-      controller_1.Screen.print("                     ");
+      controller_1.Screen.print("test auto                     ");
       break;
     case 9:
-      controller_1.Screen.print("                     ");
+      controller_1.Screen.print("test auto 2           ");
       break;
     default:
       controller_1.Screen.print("                     ");
@@ -142,7 +142,23 @@ bool autonrunning = false;
 bool disabledriver = false;
 
 
+void brakeToggle(){
+  if(brakepiston.value() == false){
+    brakepiston.set(true);
+  }
+  else{
+    brakepiston.set(false);
+  }
+}
+
+bool clawreverse = false;
+
+void clawtoggle(){
+  clawreverse = !(clawreverse);
+}
+
 void runDriver() {
+  runPreAutonomous();
   resetChassis();
   std::string xposstr;
   std::string yposstr;
@@ -158,8 +174,11 @@ void runDriver() {
   
   claw.setStopping(brake);
   lift.setStopping(brake);
+
+  
       
   while (true) {
+    
 
     if(left_chassis.temperature(celsius)>60){
       controller_1.rumble("-");
@@ -199,6 +218,9 @@ void runDriver() {
     button_left_arrow = controller_1.ButtonLeft.pressing();
     button_right_arrow = controller_1.ButtonRight.pressing();
 
+    controller_1.ButtonA.pressed(brakeToggle);
+    controller_1.ButtonX.pressed(clawtoggle);
+
     xcompute = ch1*turnsens;
 
     if (disabledriver == false){
@@ -220,7 +242,6 @@ void runDriver() {
     }
 
     if(button_down_arrow && button_b){
-      runPreAutonomous();
       runAutonomous();
     }
 
@@ -235,9 +256,10 @@ void runDriver() {
     }
 
     if(r1){
+      clawreverse = false;
       claw.spin(forward,100,percent);
     }
-    else if(button_x){
+    else if(clawreverse){
       claw.spin(reverse,100,percent);
     }
     else{
@@ -245,10 +267,7 @@ void runDriver() {
     }
 
     toggleLoop(r2, button_y, button_a);
-
-    wait(5, msec);
     
     
   }
 }
-
