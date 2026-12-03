@@ -14,7 +14,7 @@
 // }
 
 // Modify autonomous, driver, or pre-auton code below
-int auton_selected = 2;
+int auton_selected = 7;
 
 void runPreAutonomous() {
     // Initializing Robot Configuration. DO NOT REMOVE!

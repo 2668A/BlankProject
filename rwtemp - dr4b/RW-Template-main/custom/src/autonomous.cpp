@@ -13,7 +13,7 @@
 // Format: returnType functionName() { code }
 
 void exampleAuton() {
-
+  //flipMovement(0.048, 0.25, -1, 90.0, 180.0, 1.8, 0, 6);
 }
 
 void exampleAuton2() {
@@ -22,10 +22,18 @@ void exampleAuton2() {
 
 
 void testauto(){
-  moveToPoint(12,24,3000,true,8);
-  turnToAngle(-90,3000,true);
-  driveTo(12,3000,true,8);
-  swingpower(4,6,180,3000);
+  lift.spinFor(forward, 180, degrees, false);
+    //wait(500, msec);
+    driveTo(31,3000, true, 10.0);
+    //driveTo(1.7,3000);
+    lift.spin(reverse, 10, volt);
+    wait(500, msec);
+    //claw.set(false);
+    lift.stop();
+    wait(500, msec);
+    claw.spin(reverse);
+
+    flipMovement(0.048, 0.35, -1, 90.0, 180.0, 2.0, 0, 11.0, -1);
 }
 
 void rightauto2(){

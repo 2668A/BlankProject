@@ -1362,6 +1362,120 @@ void driveWhile(double motorpower, double distance, vex::distance dsensor){
   }
 }
 
+void turnToGAY(double turn_angle, double time_limit_msec, bool exit, double max_output, double feedForward) {
+  // Prepare for turn
+  stopChassis(vex::brakeType::coast);
+  is_turning = true;
+  double threshold = 1;
+  PID pid = PID(turn_kp, turn_ki, turn_kd);
+
+  // Normalize and set PID target
+  turn_angle = normalizeTarget(turn_angle);
+  pid.setTarget(turn_angle);
+  pid.setIntegralMax(0);  
+  pid.setIntegralRange(3);
+  pid.setSmallBigErrorTolerance(threshold, threshold * 3);
+  pid.setSmallBigErrorDuration(50, 250);
+  pid.setDerivativeTolerance(threshold * 4.5);
+
+  // Draw baseline for visualization
+  double draw_amplifier = 230 / fabs(turn_angle);
+  Brain.Screen.clearScreen(black);
+  Brain.Screen.setPenColor(green);
+  Brain.Screen.drawLine(0, fabs(turn_angle) * draw_amplifier, 600, fabs(turn_angle) * draw_amplifier);
+  Brain.Screen.setPenColor(red);
+
+  // PID loop for turning
+  double start_time = Brain.timer(msec);
+  double output;
+  double current_heading = getInertialHeading();
+  double previous_heading = 0;
+  int index = 1;
+  if(exit == false && correct_angle < turn_angle) {
+    // Turn right without stopping at end
+    while (getInertialHeading() < turn_angle && Brain.timer(msec) - start_time <= time_limit_msec) {
+      current_heading = getInertialHeading();
+      output = pid.update(current_heading); // PID update for heading
+      // Draw heading trace
+      Brain.Screen.drawLine(index * 3, fabs(previous_heading) * draw_amplifier, (index + 1) * 3, fabs(current_heading * draw_amplifier));
+      index++;
+      previous_heading = current_heading;
+      // Clamp output
+      if(output < min_output) output = min_output;
+      if(output > max_output) output = max_output;
+      else if(output < -max_output) output = -max_output;
+      driveChassis(output + feedForward, (-output) + feedForward);
+      wait(10, msec);
+    }
+  } else if(exit == false && correct_angle > turn_angle) {
+    // Turn left without stopping at end
+    while (getInertialHeading() > turn_angle && Brain.timer(msec) - start_time <= time_limit_msec) {
+      current_heading = getInertialHeading();
+      output = pid.update(current_heading);
+      Brain.Screen.drawLine(index * 3, fabs(previous_heading) * draw_amplifier, (index + 1) * 3, fabs(current_heading * draw_amplifier));
+      index++;
+      previous_heading = current_heading;
+      if(output < min_output) output = min_output;
+      if(output > max_output) output = max_output;
+      else if(output < -max_output) output = -max_output;
+      driveChassis((-output) + feedForward, (output) + feedForward);
+      wait(10, msec);
+    }
+  } else {
+    // Standard PID turn
+    while (!pid.targetArrived() && Brain.timer(msec) - start_time <= time_limit_msec) {
+      current_heading = getInertialHeading();
+      output = pid.update(current_heading);
+      Brain.Screen.drawLine(index * 3, fabs(previous_heading) * draw_amplifier, (index + 1) * 3, fabs(current_heading * draw_amplifier));
+      index++;
+      previous_heading = current_heading;
+      if(output > max_output) output = max_output;
+      else if(output < -max_output) output = -max_output;
+      driveChassis(output + feedForward, (-output) + feedForward);
+      wait(10, msec);
+    }
+  }
+  if(exit) {
+    stopChassis(vex::hold);
+  }
+  correct_angle = turn_angle;
+  is_turning = false;
+}
+
+
+
+void flipMovement(float deltaSpeed, float startSpeedGain, int dir, float halfAng, float targetAng, float secondGain, float offsetAng, float MAXSPEED, int secondDir){
+  Brain.Timer.clear();
+
+  double left_out = MAXSPEED;
+  double right_out = MAXSPEED;
+
+  if(secondDir > 0) left_out *= startSpeedGain;
+  else right_out *= startSpeedGain;
+
+  while (std::abs(normalizeTarget(getInertialHeading() + offsetAng)) < halfAng){
+    if(secondDir > 0) left_out -= deltaSpeed;
+    else right_out -= deltaSpeed;
+
+    driveChassis(left_out*(dir),right_out*(dir));
+    // Brain.Screen.clearScreen();
+    // Brain.Screen.setCursor(1, 1);
+    // Brain.Screen.print("X: %f Y: %f Theta %f", getPos()[0], getPos()[1], getPos()[2]);
+    //  Brain.Screen.setCursor(2, 1);
+    //  Brain.Screen.print("Dist: %f Angle: %f", rawDist, angleError);
+    // Brain.Screen.setCursor(3, 1);
+    // Brain.Screen.print("L: %f R: %f", left_out, right_out);
+    wait(10, vex::msec);
+  }
+
+  Brain.Timer.clear();
+
+  // standard turn to heading with aditional velocity
+  turnToGAY(targetAng, 3000, true, 12, secondGain);
+
+}
+
+
 void holdPosition(double timeout){
   double starttime=Brain.timer(msec);
   double lefttorque;

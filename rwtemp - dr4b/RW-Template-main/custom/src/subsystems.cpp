@@ -9,10 +9,12 @@ bool toggleRunning = false;
 
 void toggleTask(){
     ToggleSensor.setLight(ledState::on);
+    ToggleSensor.setLightPower(80, percent);
     while(targetColor != ToggleSensor.color()){
-        roller.spin(forward, targetSpeed, percent);
-        wait(5, msec);
-        ToggleSensor.setLightPower(50, percent);
+        //roller.spin(forward, targetSpeed, percent);
+        roller.spinFor(100, degrees, targetSpeed);
+        wait(30, vex::msec);
+        //ToggleSensor.setLightPower(50, percent);
     }
     roller.stop();
     ToggleSensor.setLight(ledState::off);
@@ -33,7 +35,7 @@ void toggleLoop(bool r2, bool button_y, bool button_a){
       roller.spin(forward,100,percent);
     }
     else if(button_y){
-      roller.spin(reverse, 80, percent);
+      roller.spin(reverse, 100, percent);
     }
     else if(!toggleRunning){
       roller.stop();
@@ -41,7 +43,7 @@ void toggleLoop(bool r2, bool button_y, bool button_a){
 
     if(button_a){
       toggleRunning = true;
-      autoToggle(vex::color::red, 50);
+      autoToggle(vex::color::red, 100);
     }
 }
 
