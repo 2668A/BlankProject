@@ -14,7 +14,7 @@
 // }
 
 // Modify autonomous, driver, or pre-auton code below
-int auton_selected = ;
+int auton_selected = 2;
 
 void runPreAutonomous() {
     // Initializing Robot Configuration. DO NOT REMOVE!
@@ -49,7 +49,7 @@ void runAutonomous() {
   
   switch(auton_selected) {
     case 1:
-      awpauto();
+      testauto();
       break;
     case 2:
       closeallianceauto();
@@ -58,22 +58,22 @@ void runAutonomous() {
       closemidauto();
       break;
     case 4:
-      farallianceauto();
+      closenoneauto();
       break; 
     case 5:
-      farmidauto();
+      farallianceauto();
       break;
     case 6:
-      skillsauto();
+      farmidauto();
       break;
     case 7:
-      closenoneauto();
+      farneutralauto();
       break;
     case 8:
-      testauto();
+      awpauto2();
       break;
     case 9:
-      testauto2();
+      skillsauto();
       break;
   }
 }
@@ -104,7 +104,7 @@ void printautos(){
   controller_1.Screen.print("Auton: %d - ",auton_selected);
   switch(auton_selected) {
     case 1:
-      controller_1.Screen.print("awp auto        ");
+      controller_1.Screen.print("test auto        ");
       break;
     case 2:
       controller_1.Screen.print("close alliance auto            ");
@@ -113,22 +113,22 @@ void printautos(){
       controller_1.Screen.print("close mid auto          ");
       break;
     case 4:
-      controller_1.Screen.print("far alliance auto           ");
+      controller_1.Screen.print("close none auto         ");
       break; 
     case 5:
-      controller_1.Screen.print("far mid auto             ");
+      controller_1.Screen.print("far alliance auto             ");
       break;
     case 6:
-      controller_1.Screen.print("skills auto               ");
+      controller_1.Screen.print("far mid auto               ");
       break;
     case 7:
-      controller_1.Screen.print("preload auto                  ");
+      controller_1.Screen.print("far neutral auto                  ");
       break;
     case 8:
-      controller_1.Screen.print("test auto                     ");
+      controller_1.Screen.print("awp auto                     ");
       break;
     case 9:
-      controller_1.Screen.print("test auto 2           ");
+      controller_1.Screen.print("skills auto          ");
       break;
     default:
       controller_1.Screen.print("                     ");
@@ -162,7 +162,7 @@ void runDriver() {
   resetChassis();
   std::string xposstr;
   std::string yposstr;
-  stopChassis(brake);
+  stopChassis(coast);
   heading_correction = false;
 
   
@@ -174,6 +174,8 @@ void runDriver() {
   
   claw.setStopping(brake);
   lift.setStopping(brake);
+
+  roller.setPosition(0,degrees);
 
   
       
@@ -249,7 +251,8 @@ void runDriver() {
       lift.spin(forward,80,rpm);
     }
     else if (l2){
-      lift.spin(reverse,70,rpm);
+      lift.spin(reverse,80,rpm);
+      clawreverse = false;
     }
     else{
       lift.stop();
@@ -259,7 +262,7 @@ void runDriver() {
       clawreverse = false;
       claw.spin(forward,100,percent);
     }
-    else if(clawreverse){
+    else if(clawreverse || abs(roller.velocity(percent))>5 ){
       claw.spin(reverse,100,percent);
     }
     else{

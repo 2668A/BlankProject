@@ -12,8 +12,9 @@ void toggleTask(){
     ToggleSensor.setLightPower(80, percent);
     while(targetColor != ToggleSensor.color()){
         //roller.spin(forward, targetSpeed, percent);
-        roller.spinFor(100, degrees, targetSpeed);
-        wait(30, vex::msec);
+        roller.setVelocity(100,percent);
+        roller.spinToPosition(roller.position(degrees)+360, degrees, true);
+        wait(50,msec);
         //ToggleSensor.setLightPower(50, percent);
     }
     roller.stop();
@@ -43,7 +44,7 @@ void toggleLoop(bool r2, bool button_y, bool button_a){
 
     if(button_a){
       toggleRunning = true;
-      autoToggle(vex::color::red, 100);
+      autoToggle(vex::color::red, 500);
     }
 }
 

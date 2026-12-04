@@ -2,11 +2,12 @@
 
 void exampleAuton();
 void exampleAuton2();
-void rightauto();
-void leftauto();
-void awpauto();
-void skillsauto();
 void testauto();
-void skills2();
-void rightrush();
-void leftrush();
+void closeallianceauto();
+void closemidauto();
+void closenoneauto();
+void farallianceauto();
+void farmidauto();
+void farneutralauto();
+void awpauto2();
+void skillsauto();

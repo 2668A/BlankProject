@@ -47,6 +47,8 @@ motor claw = motor(PORT4, ratio18_1, false);
 
 optical ToggleSensor = optical(PORT6);
 
+digital_out brakepiston = digital_out(Brain.ThreeWirePort.H);
+
 
 //distance front = distance(PORT4);
 //distance rear = distance(PORT5);
