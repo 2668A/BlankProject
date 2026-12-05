@@ -38,7 +38,7 @@ void testauto(){
 
 void closeallianceauto(){
   // close side right facing 45 left, gets close neutral pin
-
+  
   lift.setPosition(0, degrees);
   //score preload
   claw.setVelocity(100,percent);
@@ -81,16 +81,15 @@ void closeallianceauto(){
   driveTo(-12,1000,true);
   claw.stop();
   turnToAngle(-90,1000,true,7);
-  driveTo(9,1000,false);
+  driveTo(2,1000,false);
   claw.setStopping(hold);
   claw.spin(reverse);
   turnToAngle(-40,800,true);
   claw.stop();
-  driveTo(30,2000,true);
-  turnToAngle(-135,1000,false);
-  driveTo(5,500,true,5);
-  roller.spinFor(forward,290,degrees,false);
-  driveTo(12,800,true,3);
+  driveTo(36,2000,true);
+  turnToAngle(-135,1000,true);
+  driveTo(5,500,true,3);
+  roller.spinFor(forward,720,degrees,true);
   driveTo(-6,800,true);
 
 
@@ -98,7 +97,7 @@ void closeallianceauto(){
 
 void closemidauto(){
   //starts close right facing 45 right, gets far neutral pin
-
+  roller.setVelocity(100,percent);
   lift.setPosition(0, degrees);
   claw.setVelocity(100,percent);
   lift.setVelocity(70,percent);
@@ -118,9 +117,10 @@ void closemidauto(){
   driveTo(24,2000,true);
   turnToAngle(0,2000,true);
   claw.spin(forward);
-  driveTo(12,2000,true,2);
+  driveTo(12,2000,true,3.5);
   claw.stop();
   lift.spinFor(forward,240,degrees,false);
+  wait(500,msec);
   turnToAngle(130,2000,true);
   driveTo(20,2000,true,6);
   lift.spin(reverse);
@@ -132,12 +132,11 @@ void closemidauto(){
   
   turnToAngle(180,2000,true);
   driveTo(8,1000,false,6);
-  lift.spinFor(forward,260,degrees,false);
+  lift.spinToPosition(0,degrees,false);
   swing(135,1,1000,false,6);
-  driveTo(20,1500,true,6);
-  driveTo(5,500,true,5);
-  roller.spinFor(forward,280,degrees,false);
-  driveTo(12,800,true,3);
+  driveTo(20,1500,false,6);
+  driveTo(5,1000,true,3);
+  roller.spinFor(forward,720,degrees,true);
   driveTo(-6,800,true);
 }
 
@@ -145,7 +144,7 @@ void closemidauto(){
 void closenoneauto(){
   //starts close right facing 45 left, preload + roller
   lift.setPosition(0, degrees);
-
+  roller.setVelocity(100,percent);
   //score preload
   claw.setVelocity(100,percent);
   lift.setVelocity(70,percent);
@@ -186,8 +185,12 @@ void closeneutralauto(){
 // still needs to be mirrored
 void farallianceauto(){
   //starts far left side facing 45 right, gets close neutral pin
+  lift.setPosition(0, degrees);
+  roller.setVelocity(100,percent);
+  //score preload
   claw.setVelocity(100,percent);
   lift.setVelocity(70,percent);
+  roller.setVelocity(100,percent);
   lift.setStopping(brake);
   claw.spinFor(reverse,300,msec);
   lift.spinFor(forward,140,degrees);
@@ -197,35 +200,43 @@ void farallianceauto(){
   lift.stop();
   claw.spin(reverse);
 
+  //get pin
   driveTo(-8,2000,true);
   claw.stop();
-  turnToAngle(-85,2000,true);
+  turnToAngle(-90,2000,true);
   lift.spin(reverse);
   wait(500,msec);
   claw.spin(forward);
   lift.stop();
-  driveTo(10,2000,true,2);
-  claw.stop();
+  driveTo(10,2000,true,3.5);
+  claw.spin(forward);
   lift.spinFor(forward,240,degrees,false);
+  wait(500,msec);
+  claw.stop();
 
-  turnToAngle(36,2000,true);
-  driveTo(14,2000,true,7);
+  //score pin
+  turnToAngle(30,2000,true);
+  driveTo(12,2000,true,7);
   lift.spin(reverse);
   wait(600,msec);
   lift.stop();
   claw.spin(reverse);
   wait(250,msec);
-  lift.spinFor(forward,260,degrees,false);
+  lift.spinToPosition(0,degrees,false);
+
+  //move to toggle
   driveTo(-12,1000,true);
   claw.stop();
-  turnToAngle(-90,1000,true,7);
-  driveTo(5,1000,false,8);
-  swing(40,1,1000,false,8);
-  driveTo(24,1000,false,8);
-  swing(135,1,1000,false,8);
-  driveTo(5,500,true,5);
-  roller.spinFor(forward,240,degrees,false);
-  driveTo(12,800,true,3);
+  turnToAngle(90,1000,true,7);
+  driveTo(2,1000,false);
+  claw.setStopping(hold);
+  claw.spin(reverse);
+  turnToAngle(40,800,true);
+  claw.stop();
+  driveTo(36,2000,true);
+  turnToAngle(135,1000,true);
+  driveTo(5,500,true,3);
+  roller.spinFor(forward,720,degrees,true);
   driveTo(-6,800,true);
 }
 
@@ -234,9 +245,7 @@ void farmidauto(){
   claw.setVelocity(100,percent);
   lift.setVelocity(70,percent);
   lift.setStopping(brake);
-  claw.setVelocity(100,percent);
-  lift.setVelocity(70,percent);
-  lift.setStopping(brake);
+  roller.setVelocity(100,percent);
   claw.spinFor(reverse,300,msec);
   lift.spinFor(forward,140,degrees);
   driveTo(11,2000,true,7);
@@ -266,18 +275,18 @@ void farmidauto(){
   
   turnToAngle(-180,2000,true);
   driveTo(8,1000,false,6);
-  lift.spinFor(forward,260,degrees,false);
+  lift.spinToPosition(0,degrees,false);
   swing(135,1,1000,false,6);
-  driveTo(20,1500,true,6);
-  driveTo(5,500,true,5);
-  roller.spinFor(forward,240,degrees,false);
-  driveTo(12,800,true,3);
+  driveTo(20,1500,false,6);
+  driveTo(5,500,true,3);
+  roller.spinFor(forward,720,degrees,true);
   driveTo(-6,800,true);
 }
 
 void farneutralauto(){
   claw.setVelocity(100,percent);
   lift.setVelocity(70,percent);
+  roller.setVelocity(100,percent);
   lift.setStopping(brake);
   claw.spinFor(reverse,300,msec);
   //lift.spinFor(forward,140,degrees);
@@ -313,49 +322,14 @@ void farneutralauto(){
   roller.spinFor(forward,320,degrees,false);
   driveTo(12,800,true,2);
   driveTo(-6,800,true);
-
-  // driveTo(-8,2000,true);
-  // claw.stop();
-  // turnToAngle(45,2000,true);
-  // driveTo(24,2000,true);
-  // turnToAngle(0,2000,true);
-  // claw.spin(forward);
-  // driveTo(12,2000,true,2);
-  // claw.stop();
-  // lift.spinFor(forward,240,degrees,false);
-  // turnToAngle(-130,2000,true);
-  // driveTo(20,2000,true,6);
-  // lift.spin(reverse);
-  // wait(600,msec);
-  // lift.stop();
-  // claw.spin(reverse);
-  // driveTo(-8,2000,true);
-  // claw.stop();
-  
-  // turnToAngle(-180,2000,true);
-  // driveTo(8,1000,false,6);
-  // lift.spinFor(forward,260,degrees,false);
-  // swing(135,1,1000,false,6);
-  // driveTo(20,1500,true,6);
-  // driveTo(5,500,true,5);
-  // roller.spinFor(forward,240,degrees,false);
-  // driveTo(12,800,true,3);
-  // driveTo(-6,800,true);
 }
 
-void awpauto2(){
-  
-}
-
-
-
-
-void skillsauto(){
-
+void skillsmacro(){
   lift.setPosition(0, degrees);
   //score preload
   claw.setVelocity(100,percent);
   lift.setVelocity(70,percent);
+  roller.setVelocity(100,percent);
   lift.setStopping(brake);
   claw.spinFor(reverse,300,msec);
   lift.spinFor(forward,140,degrees);
@@ -368,47 +342,15 @@ void skillsauto(){
   //get pin
   driveTo(-8,2000,true);
   claw.stop();
-  turnToAngle(90,2000,true);
-  lift.spin(reverse);
-  wait(500,msec);
-  claw.spin(reverse);
-  lift.stop();
-  driveTo(6,2000,true,2);
-  claw.spin(forward);
-  lift.spinFor(forward,240,degrees,false);
-  wait(500,msec);
+  turnToAngle(180,2000,true);
+}
 
-  //score pin
-  turnToAngle(-30,2000,true);
-  driveTo(14,2000,true,7);
-  lift.spin(reverse);
-  wait(600,msec);
-  lift.stop();
-  claw.spin(reverse);
-  wait(250,msec);
-  lift.spinFor(forward,260,degrees,false);
 
-  //move to toggle
-  driveTo(-12,1000,true);
-  claw.stop();
-  turnToAngle(-90,1000,true,7);
-  driveTo(5,2000,true,8);
-  swing(-45,1,1000,true,8);
-  driveTo(24,2000,true,8);
-  swing(-135,1,1000,true,8);
-  driveTo(5,500,true,5);
-  roller.spinFor(forward,290,degrees,false);
-  driveTo(12,800,true,3);
 
-  //drive to loader
-  driveTo(-28,800,true);
-  lift.spin(reverse);
-  turnToAngle(135,2000,true);
-  lift.stop();
-  driveTo(36,2000,true);
-  turnToAngle(-30,2000,true);
-  driveTo(28, 2000);
-  turnToAngle(-135,2000,true);
+
+void skillsauto(){
+
+  closeallianceauto();
   
   int liftrot=310;
 

@@ -70,7 +70,7 @@ void runAutonomous() {
       farneutralauto();
       break;
     case 8:
-      awpauto2();
+      skillsmacro();
       break;
     case 9:
       skillsauto();
@@ -125,7 +125,7 @@ void printautos(){
       controller_1.Screen.print("far neutral auto                  ");
       break;
     case 8:
-      controller_1.Screen.print("awp auto                     ");
+      controller_1.Screen.print("skills macro                     ");
       break;
     case 9:
       controller_1.Screen.print("skills auto          ");

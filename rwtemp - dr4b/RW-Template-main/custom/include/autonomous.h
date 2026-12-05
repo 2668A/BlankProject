@@ -9,5 +9,5 @@ void closenoneauto();
 void farallianceauto();
 void farmidauto();
 void farneutralauto();
-void awpauto2();
+void skillsmacro();
 void skillsauto();
