@@ -178,6 +178,70 @@ void closenoneauto(){
 
 
 void closeneutralauto(){
+  claw.setVelocity(100,percent);
+  claw.setBrake(vex::brakeType::hold);
+  lift.setVelocity(70,percent);
+  roller.setVelocity(100,percent);
+  roller.spinFor(forward, 720, degrees, true);
+  claw.spin(reverse);
+  wait(500,msec);
+  claw.spin(forward);
+  wait(500,msec);
+  driveTo(-13,2000,true,7);
+  lift.spinFor(forward,160,degrees);
+  turnToAngle(-90, 3000);
+  driveTo(14,2000,true,7);
+  lift.spin(reverse);
+  wait(800,msec);
+  lift.stop();
+  claw.spin(reverse);
+  driveTo(-14,2000,true,7);
+  claw.stop();
+
+  turnToAngle(-138, 1000);
+  claw.spin(forward);
+  driveTo(15, 2000, true);
+  wait(250, msec);
+  driveTo(10, 2000, true, 3);
+
+  //second pin score
+  lift.spinFor(forward,240,degrees,false);
+  wait(500,msec);
+  claw.stop();
+  turnToAngle(-20, 1000);
+  driveTo(14, 2000, true);
+  lift.spin(reverse);
+  wait(600,msec);
+  lift.stop();
+  claw.spin(reverse);
+  wait(250,msec);
+  lift.spinToPosition(0,degrees,false);
+  wait(250,msec);
+  claw.stop();
+
+  //third pin get
+  driveTo(-10, 2000, true);
+  turnToAngle(-60,1000);
+  claw.spin(forward);
+  driveTo(15, 2000, true);
+  wait(250, msec);
+  driveTo(10, 2000, true, 3);
+  
+
+
+  //third pin score
+  lift.spinFor(forward,240,degrees,false);
+  wait(500,msec);
+  claw.stop();
+  turnToAngle(90, 1000);
+  driveTo(14, 2000, true);
+  lift.spin(reverse);
+  wait(600,msec);
+  lift.stop();
+  claw.spin(reverse);
+  wait(250,msec);
+  lift.spinToPosition(0,degrees,false);
+  wait(250,msec);
 
 }
 

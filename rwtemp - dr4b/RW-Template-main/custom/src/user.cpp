@@ -14,7 +14,7 @@
 // }
 
 // Modify autonomous, driver, or pre-auton code below
-int auton_selected = 2;
+int auton_selected = 4;
 
 void runPreAutonomous() {
     // Initializing Robot Configuration. DO NOT REMOVE!
@@ -25,9 +25,9 @@ void runPreAutonomous() {
   lift.setPosition(0, degrees);
 
   // Wait for the Inertial Sensor to calibrate
-  while (inertial_sensor.isCalibrating()) {
-    wait(10, msec);
-  }
+  // while (inertial_sensor.isCalibrating()) {
+  //   wait(10, msec);
+  // }
   controller_1.rumble(".");
 
   double current_heading = inertial_sensor.heading();
@@ -58,7 +58,7 @@ void runAutonomous() {
       closemidauto();
       break;
     case 4:
-      closenoneauto();
+      closeneutralauto();
       break; 
     case 5:
       farallianceauto();
@@ -113,7 +113,7 @@ void printautos(){
       controller_1.Screen.print("close mid auto          ");
       break;
     case 4:
-      controller_1.Screen.print("close none auto         ");
+      controller_1.Screen.print("close double auto         ");
       break; 
     case 5:
       controller_1.Screen.print("far alliance auto             ");
@@ -177,7 +177,7 @@ void runDriver() {
 
   roller.setPosition(0,degrees);
 
-  
+  claw.setBrake(vex::brakeType::coast);
       
   while (true) {
     

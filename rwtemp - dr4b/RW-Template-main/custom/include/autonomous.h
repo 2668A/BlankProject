@@ -7,6 +7,7 @@ void closeallianceauto();
 void closemidauto();
 void closenoneauto();
 void farallianceauto();
+void closeneutralauto();
 void farmidauto();
 void farneutralauto();
 void skillsmacro();
