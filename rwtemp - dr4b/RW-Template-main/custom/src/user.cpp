@@ -153,8 +153,17 @@ void brakeToggle(){
   }
 }
 
+bool armresetting = false;
+
 void resetarm(){
   lift.spinToPosition(0,degrees,false);
+  armresetting = true;
+}
+
+void flipmacro(){
+  disabledriver = true;
+  flipMovement(0.048, 0.35, -1, 90.0, 180.0, 2.0, 0, 11.0, -1);
+  disabledriver = false;
 }
 
 bool clawreverse = false;
@@ -229,6 +238,8 @@ void runDriver() {
     controller_1.ButtonA.pressed(brakeToggle);
     controller_1.ButtonX.pressed(clawtoggle);
     controller_1.ButtonUp.pressed(resetarm);
+    controller_1.ButtonRight.pressed(flipmacro);
+    
 
     xcompute = ch1*turnsens;
 
@@ -254,12 +265,18 @@ void runDriver() {
       runAutonomous();
     }
 
-    if (l1){
+    if (l1 && !armresetting){
       lift.spin(forward,80,rpm);
     }
-    else if (l2){
+    else if (l2 && !armresetting){
       lift.spin(reverse,80,rpm);
       clawreverse = false;
+    }
+    else if ( (l1 || l2) && armresetting){
+      armresetting = false;
+    }
+    else if (armresetting){
+
     }
     else{
       lift.stop();
@@ -276,7 +293,7 @@ void runDriver() {
       claw.stop();
     }
 
-    toggleLoop(r2, button_y, button_right_arrow);
+    toggleLoop(r2, button_y, button_left_arrow);
     
     
   }
