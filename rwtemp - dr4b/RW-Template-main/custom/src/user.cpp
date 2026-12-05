@@ -43,9 +43,11 @@ void runPreAutonomous() {
   } else {
     thread odom = thread(trackNoOdomWheel);
   }
+  
 }
 
 void runAutonomous() {
+  stopChassis(brake);
   
   switch(auton_selected) {
     case 1:
@@ -151,6 +153,10 @@ void brakeToggle(){
   }
 }
 
+void resetarm(){
+  lift.spinToPosition(0,degrees,false);
+}
+
 bool clawreverse = false;
 
 void clawtoggle(){
@@ -222,6 +228,7 @@ void runDriver() {
 
     controller_1.ButtonA.pressed(brakeToggle);
     controller_1.ButtonX.pressed(clawtoggle);
+    controller_1.ButtonUp.pressed(resetarm);
 
     xcompute = ch1*turnsens;
 
@@ -269,7 +276,7 @@ void runDriver() {
       claw.stop();
     }
 
-    toggleLoop(r2, button_y, button_a);
+    toggleLoop(r2, button_y, button_right_arrow);
     
     
   }
