@@ -12,3 +12,4 @@ void farmidauto();
 void farneutralauto();
 void skillsmacro();
 void skillsauto();
+void farnoneauto();

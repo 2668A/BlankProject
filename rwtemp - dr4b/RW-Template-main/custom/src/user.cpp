@@ -14,7 +14,7 @@
 // }
 
 // Modify autonomous, driver, or pre-auton code below
-int auton_selected = 4;
+int auton_selected = 8;
 
 void runPreAutonomous() {
     // Initializing Robot Configuration. DO NOT REMOVE!
@@ -77,6 +77,9 @@ void runAutonomous() {
     case 9:
       skillsauto();
       break;
+    case 10:
+      farnoneauto();
+      break;
   }
 }
 
@@ -124,13 +127,16 @@ void printautos(){
       controller_1.Screen.print("far mid auto               ");
       break;
     case 7:
-      controller_1.Screen.print("far neutral auto                  ");
+      controller_1.Screen.print("far double auto                  ");
       break;
     case 8:
       controller_1.Screen.print("skills macro                     ");
       break;
     case 9:
       controller_1.Screen.print("skills auto          ");
+      break;
+    case 10:
+      controller_1.Screen.print("far none auto          ");
       break;
     default:
       controller_1.Screen.print("                     ");
@@ -236,9 +242,8 @@ void runDriver() {
     button_right_arrow = controller_1.ButtonRight.pressing();
 
     controller_1.ButtonA.pressed(brakeToggle);
-    controller_1.ButtonX.pressed(clawtoggle);
     controller_1.ButtonUp.pressed(resetarm);
-    controller_1.ButtonRight.pressed(flipmacro);
+    controller_1.ButtonX.pressed(flipmacro);
     
 
     xcompute = ch1*turnsens;
@@ -293,8 +298,9 @@ void runDriver() {
       claw.stop();
     }
 
-    toggleLoop(r2, button_y, button_left_arrow);
+    toggleLoop(r2, button_y, false);
     
     
   }
 }
+
