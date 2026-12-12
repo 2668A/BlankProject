@@ -157,15 +157,6 @@ bool autonrunning = false;
 bool disabledriver = false;
 
 
-void brakeToggle(){
-  if(brakepiston.value() == false){
-    brakepiston.set(true);
-  }
-  else{
-    brakepiston.set(false);
-  }
-}
-
 bool armresetting = false;
 
 void resetarm(){
@@ -197,8 +188,8 @@ void runDriver() {
   double drivesens = 1.0;
   double turnsens = 0.85;
 
-  double xcompute;
-  double ycompute;
+  double leftcompute;
+  double rightcompute;
   
   claw.setStopping(brake);
   lift.setStopping(brake);
@@ -248,16 +239,22 @@ void runDriver() {
     button_left_arrow = controller_1.ButtonLeft.pressing();
     button_right_arrow = controller_1.ButtonRight.pressing();
 
-    controller_1.ButtonA.pressed(brakeToggle);
     controller_1.ButtonUp.pressed(resetarm);
     controller_1.ButtonX.pressed(flipmacro);
     
-
-    xcompute = ch1*turnsens;
+    leftcompute = (ch3/abs(ch3)) * std::max(abs(ch3),5);
+    rightcompute = (ch2/abs(ch2)) * std::max(abs(ch2),5);
 
     if (disabledriver == false){
-      driveChassis((ch3*drivesens+xcompute)*0.125, (ch3*drivesens-xcompute)*0.125);
+      driveChassis((leftcompute)*0.125, (rightcompute)*0.125);
     }
+    
+    // ycompute = ch3*drivesens;
+    // xcompute = ch1*turnsens;
+
+    // if (disabledriver == false){
+    //   driveChassis((ycompute+xcompute)*0.125, (ycompute-xcompute)*0.125);
+    // }
 
     
     if(button_right_arrow){
@@ -284,10 +281,10 @@ void runDriver() {
     }
 
     if (l1 && !armresetting){
-      lift.spin(forward,80,rpm);
+      lift.spin(forward,200,rpm);
     }
     else if (l2 && !armresetting){
-      lift.spin(reverse,80,rpm);
+      lift.spin(reverse,200,rpm);
       clawreverse = false;
     }
     else if ( (l1 || l2) && armresetting){

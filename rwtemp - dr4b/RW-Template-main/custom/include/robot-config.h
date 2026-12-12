@@ -17,15 +17,11 @@ extern inertial inertial_sensor;
 extern rotation horizontal_tracker;
 extern rotation vertical_tracker;
 
-extern motor rightroller;
-extern motor leftroller;
-extern motor_group roller;
+extern motor roller;
 
 extern motor leftlift;
 extern motor rightlift;
 extern motor_group lift;
-
-extern digital_out brakepiston;
 
 extern motor claw;
 

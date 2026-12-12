@@ -17,38 +17,33 @@ controller controller_1 = controller(primary);
 // gearSetting is one of the following: ratio36_1(red), ratio18_1(green), ratio6_1(blue)
 // all chassis motors should be reversed appropriately so that they spin vertical when given a positive voltage input
 // such as driveChassis(12, 12)
-motor left_chassis1 = motor(PORT13, ratio6_1, false);
-motor left_chassis2 = motor(PORT14, ratio6_1, false);
+motor left_chassis1 = motor(PORT11, ratio6_1, false);
+motor left_chassis2 = motor(PORT13, ratio6_1, false);
 motor_group right_chassis = motor_group(left_chassis1, left_chassis2);
-motor right_chassis1 = motor(PORT11, ratio6_1, true);
-motor right_chassis2 = motor(PORT12, ratio6_1, true);
+motor right_chassis1 = motor(PORT12, ratio6_1, true);
+motor right_chassis2 = motor(PORT14, ratio6_1, true);
 motor_group left_chassis = motor_group(right_chassis1, right_chassis2);
 
-inertial inertial_sensor = inertial(PORT15);
+inertial inertial_sensor = inertial(PORT20);
 
 
 // Format is rotation(port, reversed)
 // just set these to random ports if you don't use tracking wheels
-rotation horizontal_tracker = rotation(PORT16, false);
-rotation vertical_tracker = rotation(PORT20, false);
+rotation horizontal_tracker = rotation(PORT19, false);
+rotation vertical_tracker = rotation(PORT18, false);
 
 // game specific devices for high stakes
-motor rightroller = motor(PORT3, ratio18_1, true);
-motor leftroller= motor(PORT5, ratio18_1, false);  
-motor_group roller = motor_group(rightroller,leftroller);
+motor roller = motor(PORT3, ratio18_1, true);
 
-motor leftlift = motor(PORT1, ratio36_1, false);
-motor rightlift = motor(PORT2, ratio36_1, true);
+motor leftlift = motor(PORT1, ratio18_1, false);
+motor rightlift = motor(PORT2, ratio18_1, true);
 motor_group lift = motor_group(leftlift,rightlift);
 
 PID liftPID = PID(0.5, 0.0001, 0.1);
 
-motor claw = motor(PORT4, ratio18_1, false);
+motor claw = motor(PORT6, ratio18_1, true);
 
-optical ToggleSensor = optical(PORT6);
-
-digital_out brakepiston = digital_out(Brain.ThreeWirePort.H);
-
+optical ToggleSensor = optical(PORT16);
 
 //distance front = distance(PORT4);
 //distance rear = distance(PORT5);
@@ -83,7 +78,7 @@ double heading_correction_kp = 0.55, heading_correction_ki = 0, heading_correcti
 
 // Enable or disable the use of tracking wheels
 bool using_horizontal_tracker = true;  // Set to true if a horizontal tracking wheel is installed and used for odometry
-bool using_vertical_tracker = false;   // Set to true if a vertical tracking wheel is installed and used for odometry
+bool using_vertical_tracker = true;   // Set to true if a vertical tracking wheel is installed and used for odometry
 
 // IGNORE THESE IF YOU ARE NOT USING TRACKING WHEELS
 // These comments are in the perspective of a top down view of the robot when the robot is facing vertical
@@ -92,7 +87,7 @@ double horizontal_tracker_dist_from_center = -2.75;
 // Horizontal distance from the center of the bot to the vertical tracking wheel (in inches, positive is when the wheel is to the right of the center)
 double vertical_tracker_dist_from_center = 0.2;
 double horizontal_tracker_diameter = 2.75; // Diameter of the horizontal tracker wheel (in inches)
-double vertical_tracker_diameter = 0.75*3.25; // Diameter of the vertical tracker wheel (in inches)
+double vertical_tracker_diameter = 2.75; // Diameter of the vertical tracker wheel (in inches)
 
 
 
