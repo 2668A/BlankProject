@@ -66,7 +66,7 @@ digital_out brakepiston = digital_out(Brain.ThreeWirePort.H);
 // ============================================================================
 
 // Distance between the middles of the left and right wheels of the drive (in inches)
-double distance_between_wheels = 9.9;
+double distance_between_wheels = 10.8;
 
 // motor to wheel gear ratio * wheel diameter (in inches) * pi
 double wheel_distance_in = (36.0 / 48.0) * 3.25 * M_PI;
@@ -88,11 +88,11 @@ bool using_vertical_tracker = false;   // Set to true if a vertical tracking whe
 // IGNORE THESE IF YOU ARE NOT USING TRACKING WHEELS
 // These comments are in the perspective of a top down view of the robot when the robot is facing vertical
 // Vertical distance from the center of the bot to the horizontal tracking wheel (in inches, positive is when the wheel is behind the center)
-double horizontal_tracker_dist_from_center = 4.5;
+double horizontal_tracker_dist_from_center = -2.75;
 // Horizontal distance from the center of the bot to the vertical tracking wheel (in inches, positive is when the wheel is to the right of the center)
 double vertical_tracker_dist_from_center = 0.2;
-double horizontal_tracker_diameter = 2.74; // Diameter of the horizontal tracker wheel (in inches)
-double vertical_tracker_diameter = 2.73; // Diameter of the vertical tracker wheel (in inches)
+double horizontal_tracker_diameter = 2.75; // Diameter of the horizontal tracker wheel (in inches)
+double vertical_tracker_diameter = 0.75*3.25; // Diameter of the vertical tracker wheel (in inches)
 
 
 

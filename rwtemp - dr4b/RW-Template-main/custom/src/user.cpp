@@ -48,6 +48,7 @@ void runPreAutonomous() {
 
 void runAutonomous() {
   stopChassis(brake);
+  resetOdom();
   
   switch(auton_selected) {
     case 1:
@@ -60,7 +61,7 @@ void runAutonomous() {
       closemidauto();
       break;
     case 4:
-      closeneutralauto();
+      closedoubleauto();
       break; 
     case 5:
       farallianceauto();
@@ -69,7 +70,7 @@ void runAutonomous() {
       farmidauto();
       break;
     case 7:
-      farneutralauto();
+      fardoubleauto();
       break;
     case 8:
       skillsmacro();
@@ -79,6 +80,9 @@ void runAutonomous() {
       break;
     case 10:
       farnoneauto();
+      break;
+    case 11:
+      odomtest();
       break;
   }
 }
@@ -137,6 +141,9 @@ void printautos(){
       break;
     case 10:
       controller_1.Screen.print("far none auto          ");
+      break;
+    case 11:
+      controller_1.Screen.print("odom debug          ");
       break;
     default:
       controller_1.Screen.print("                     ");
@@ -266,7 +273,13 @@ void runDriver() {
       wait(100,msec);
     }
 
-    if(button_down_arrow && button_b){
+    if(button_down_arrow){
+      resetOdom();
+    }
+    else if(button_b){
+      printodom();
+    }
+    else if(button_down_arrow && button_b){
       runAutonomous();
     }
 

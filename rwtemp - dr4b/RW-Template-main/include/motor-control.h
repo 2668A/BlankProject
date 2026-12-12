@@ -32,6 +32,7 @@ void moveToPoint(double x, double y, int dir, double time_limit_msec, bool exit 
 void boomerang(double x, double y, int dir, double a, double dlead, double time_limit_msec, bool exit = true, double max_output = 12, bool overturn = false);
 void flipMovement(float deltaSpeed, float startSpeedGain, int dir, float halfAng, float targetAng, float secondGain, float offsetAng, float MAXSPEED, int secondDir);
 void resetOdom();
+void resetOdomCustom(double x, double y);
 void setPose(double x, double y, double heading);
 void driveUntil(double distance, double timeout, vex::distance dsensor, bool exit = true, double maxvoltage = 12, double direction = 1.0);
 void swingpower(double leftpower, double rightpower, double heading, double timeout);

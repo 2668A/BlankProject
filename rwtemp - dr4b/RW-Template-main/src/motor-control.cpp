@@ -860,9 +860,10 @@ void trackXOdomWheel() {
     } else {
       double sin_multiplier = 2.0 * sin(delta_heading_rad / 2.0);
       delta_local_x_in = sin_multiplier * ((delta_horizontal_in / delta_heading_rad) + horizontal_tracker_dist_from_center);
-      double delta_local_y_left_in = sin_multiplier * (delta_left_in / delta_heading_rad + distance_between_wheels / 2.0);
+      double delta_local_y_left_in = sin_multiplier * (delta_left_in / delta_heading_rad - distance_between_wheels / 2.0);
       double delta_local_y_right_in = sin_multiplier * (delta_right_in / delta_heading_rad + distance_between_wheels / 2.0);
-      delta_local_y_in = (delta_local_y_left_in + delta_local_y_right_in) / 2.0;
+      double delta_local_y_left_adjust = sin_multiplier * (delta_left_in / delta_heading_rad + distance_between_wheels / 2.0);
+      delta_local_y_in = (delta_local_y_left_adjust + delta_local_y_right_in) / 2.0;
     }
 
     if (fabs(delta_local_x_in) < 1e-6 && fabs(delta_local_y_in) < 1e-6) {
@@ -1292,6 +1293,17 @@ void resetOdom(){
   is_turning = false;
   prev_left_output = 0, prev_right_output = 0;
   x_pos = 0, y_pos = 0;
+  correct_angle = 0;
+  
+}
+
+void resetOdomCustom(double x, double y){
+  stopChassis();
+  resetChassis();
+  inertial_sensor.resetHeading();
+  is_turning = false;
+  prev_left_output = 0, prev_right_output = 0;
+  x_pos = x, y_pos = y;
   correct_angle = 0;
   
 }
