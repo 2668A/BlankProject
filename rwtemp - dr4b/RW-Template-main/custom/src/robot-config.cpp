@@ -41,7 +41,7 @@ motor_group lift = motor_group(leftlift,rightlift);
 
 PID liftPID = PID(0.5, 0.0001, 0.1);
 
-motor claw = motor(PORT6, ratio18_1, true);
+motor claw = motor(PORT15, ratio18_1, true);
 
 optical ToggleSensor = optical(PORT16);
 

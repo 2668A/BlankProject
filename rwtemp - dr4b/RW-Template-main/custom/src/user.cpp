@@ -190,6 +190,8 @@ void runDriver() {
 
   double leftcompute;
   double rightcompute;
+  double xcompute;
+  double ycompute;
   
   claw.setStopping(brake);
   lift.setStopping(brake);
@@ -242,19 +244,19 @@ void runDriver() {
     controller_1.ButtonUp.pressed(resetarm);
     controller_1.ButtonX.pressed(flipmacro);
     
-    leftcompute = (ch3/abs(ch3)) * std::max(abs(ch3),5);
-    rightcompute = (ch2/abs(ch2)) * std::max(abs(ch2),5);
-
-    if (disabledriver == false){
-      driveChassis((leftcompute)*0.125, (rightcompute)*0.125);
-    }
-    
-    // ycompute = ch3*drivesens;
-    // xcompute = ch1*turnsens;
+    // leftcompute = (ch3/abs(ch3)) * std::max(abs(ch3),5);
+    // rightcompute = (ch2/abs(ch2)) * std::max(abs(ch2),5);
 
     // if (disabledriver == false){
-    //   driveChassis((ycompute+xcompute)*0.125, (ycompute-xcompute)*0.125);
+    //   driveChassis((leftcompute)*0.125, (rightcompute)*0.125);
     // }
+    
+    ycompute = ch3*drivesens;
+    xcompute = ch1*turnsens;
+
+    if (disabledriver == false){
+      driveChassis((ycompute+xcompute)*0.125, (ycompute-xcompute)*0.125);
+    }
 
     
     if(button_right_arrow){
