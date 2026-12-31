@@ -21,6 +21,8 @@ void exampleAuton2() {
 }
 
 
+
+
 void testauto(){
   lift.setPosition(0, degrees);
   //score preload
@@ -32,36 +34,10 @@ void testauto(){
   // resetOdomCustom(0,-14);
   // moveToPoint(-18,0,1,1500);
 
-  resetOdomCustom(0, 14);
-  lift.setPosition(0,degrees);
-  claw.setVelocity(100,percent);
-  claw.setBrake(vex::brakeType::hold);
-  lift.setVelocity(70,percent);
-  roller.setVelocity(100,percent);
-  roller.spinFor(forward, 720, degrees, true);
-  claw.spin(forward);
-  wait(300,msec);
-  lift.spinFor(forward,160,degrees,false);
-  driveTo(-13,2000,true);
-  claw.stop();
-  turnToAngle(-90,1500);
-  moveToPoint(-14,0,1,2000);
-  lift.spinFor(reverse,500,msec);
-  claw.spin(reverse);
-  driveTo(-12,2000,true);
-  lift.spin(reverse);
-  claw.setStopping(hold);
-  claw.stop();
-  turnToPoint(-24,-26,1,1500);
-  lift.stop();
-  moveToPoint(-14,-16,1,1500,false);
-  moveToPoint(-18,-20,1,1500,false);
-  claw.spin(forward);
-  claw.setStopping(brake);
-  moveToPoint(-24,-26,1,1000,true,3);
-  lift.spinToPosition(200,degrees,false);
-  turnToPoint(-24,0,1,1500);
-  claw.stop();
+  resetOdom();
+  driveTo(12,2000);
+  turnToAngle(90,2000);
+  turnToAngle(-90,2000);
 
 
 
@@ -213,71 +189,33 @@ void closedoubleauto(){
   lift.setPosition(0,degrees);
   claw.setVelocity(100,percent);
   claw.setBrake(vex::brakeType::hold);
-  lift.setVelocity(70,percent);
+  lift.setVelocity(100,percent);
   roller.setVelocity(100,percent);
-  roller.spinFor(forward, 720, degrees, true);
-  claw.spin(forward);
-  wait(300,msec);
-  driveTo(-11,2000,true);
-  claw.stop();
-  lift.spinFor(forward,100,degrees,false);
-  turnToAngle(-90, 2000, true);
-  driveTo(15,2000,true,7);
-  lift.spin(reverse);
-  wait(700,msec);
-  lift.stop();
-  claw.spin(reverse);
-  driveTo(-14,2000,true);
-  claw.stop();
+  lift.spinToPosition(500,degrees,false);
+  roller.spinFor(forward, 360, degrees, true);
 
+  swingpower(10,3.15,90,1200);
+  turnToAngle(inertial_sensor.rotation(degrees),10);
+  driveTo(4,500);
+  lift.spinToPosition(240,degrees,true);
+  claw.spin(reverse);
+  turnToAngle(90,10,false);
+  driveTo(-8,1000);
+  claw.stop();
   lift.spinToPosition(0,degrees,false);
-  turnToAngle(-135, 1000);
-  claw.spin(forward);
-  lift.spin(reverse);
-  driveTo(15, 2000, true);
-  lift.stop();
-  driveTo(14, 2000, true, 3);
+  claw.spin(reverse,10,percent);
+  turnToAngle(37,1000);
+  driveTo(12,2000);
+  driveWhile(3,110,clawdist);
+  claw.spin(forward,100,percent);
   wait(200,msec);
+  lift.spinToPosition(700,degrees,false);
+  turnToAngle(165,2000);
 
-  //second pin score
-  lift.spinFor(forward,200,degrees,false);
-  claw.stop();
-  turnToAngle(-5, 1000);
-  driveTo(10, 2000, true);
-  lift.spin(reverse);
-  wait(600,msec);
-  lift.stop();
-  claw.spin(reverse);
+
+
+
   
-
-  //third pin get
-  driveTo(-8, 2000, true);
-  claw.stop();
-  lift.spinToPosition(0,degrees,false);
-  turnToAngle(-55,1000);
-  claw.spin(forward);
-  lift.spin(reverse);
-  driveTo(15, 2000, true);
-  lift.stop();
-  driveTo(14, 2000, true, 3);
-  wait(500,msec);
-  
-
-
-  //third pin score
-  lift.spinFor(forward,300,degrees,false);
-  claw.stop();
-  turnToAngle(92, 1000);
-
-  driveTo(11, 2000, true);
-  lift.spin(reverse);
-  wait(600,msec);
-  lift.stop();
-  claw.spin(reverse);
-  driveTo(-12,2000);
-  lift.spinToPosition(0,degrees,false);
-  wait(1000,msec);
-
 }
 
 
@@ -638,19 +576,19 @@ void odomtest(){
   lift.setStopping(brake);
 
   resetOdomCustom(0,-24);
-  printcoords();
+  printodom();
   wait(800,msec);
   resetOdom();
-  printcoords();
+  printodom();
   wait(800,msec);
   driveTo(12,1500,true);
-  printcoords();
+  printodom();
   wait(800,msec); 
   turnToAngle(135,1500,true);
-  printangle();
+  printodom();
   wait(800,msec);
   moveToPoint(12,-24,1,1500);
-  printcoords();
+  printodom();
   wait(1500,msec);
   
 }

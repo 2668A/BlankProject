@@ -25,6 +25,7 @@ extern motor_group lift;
 
 extern motor claw;
 
+extern distance clawdist;
 extern optical ToggleSensor;
 
 // USER-CONFIGURABLE PARAMETERS (CHANGE BEFORE USING THIS TEMPLATE)

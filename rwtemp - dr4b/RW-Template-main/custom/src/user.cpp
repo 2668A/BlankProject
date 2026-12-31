@@ -14,7 +14,7 @@
 // }
 
 // Modify autonomous, driver, or pre-auton code below
-int auton_selected = 8;
+int auton_selected = 4;
 
 void runPreAutonomous() {
     // Initializing Robot Configuration. DO NOT REMOVE!
@@ -152,31 +152,17 @@ void printautos(){
 }
 
 
-
-bool autonrunning = false;
-bool disabledriver = false;
-
-
-bool armresetting = false;
-
-void resetarm(){
-  lift.spinToPosition(0,degrees,false);
-  armresetting = true;
-}
-
 void flipmacro(){
-  disabledriver = true;
   flipMovement(0.048, 0.35, -1, 90.0, 180.0, 2.0, 0, 11.0, -1);
-  disabledriver = false;
 }
 
-bool clawreverse = false;
 
-void clawtoggle(){
-  clawreverse = !(clawreverse);
-}
+
 
 void runDriver() {
+  int togglestate = 0;
+  int clawstate = 0;
+
   runPreAutonomous();
   resetChassis();
   std::string xposstr;
@@ -188,8 +174,6 @@ void runDriver() {
   double drivesens = 1.0;
   double turnsens = 0.85;
 
-  double leftcompute;
-  double rightcompute;
   double xcompute;
   double ycompute;
   
@@ -214,13 +198,6 @@ void runDriver() {
     Brain.Screen.printAt(2, 30, "x: %.2f", x_pos);
     Brain.Screen.printAt(2, 50, "y: %.2f", y_pos);
     Brain.Screen.printAt(2, 70, "heading: %.2f", normalizeTarget(getInertialHeading()));
-    // //Brain.Screen.printAt(2+90+5+90+15, 100, "Auton: %d       ", auton_selected );
-    //printautos();
-    
-    //Brain.Screen.print(std::to_string(x_pos));
-    //Brain.Screen.print(to_string(x_pos));
-    // Brain.Screen.released(autonswitch);
-    
 
     ch1 = controller_1.Axis1.value();
     ch2 = controller_1.Axis2.value();
@@ -241,22 +218,12 @@ void runDriver() {
     button_left_arrow = controller_1.ButtonLeft.pressing();
     button_right_arrow = controller_1.ButtonRight.pressing();
 
-    controller_1.ButtonUp.pressed(resetarm);
     controller_1.ButtonX.pressed(flipmacro);
-    
-    // leftcompute = (ch3/abs(ch3)) * std::max(abs(ch3),5);
-    // rightcompute = (ch2/abs(ch2)) * std::max(abs(ch2),5);
 
-    // if (disabledriver == false){
-    //   driveChassis((leftcompute)*0.125, (rightcompute)*0.125);
-    // }
     
     ycompute = ch3*drivesens;
     xcompute = ch1*turnsens;
-
-    if (disabledriver == false){
-      driveChassis((ycompute+xcompute)*0.125, (ycompute-xcompute)*0.125);
-    }
+    driveChassis((ycompute+xcompute)*0.125, (ycompute-xcompute)*0.125);
 
     
     if(button_right_arrow){
@@ -272,45 +239,46 @@ void runDriver() {
       wait(100,msec);
     }
 
-    if(button_down_arrow){
+    if(button_down_arrow && button_b){
+      runAutonomous();
+    }
+    else if(button_down_arrow){
       resetOdom();
     }
     else if(button_b){
       printodom();
     }
-    else if(button_down_arrow && button_b){
-      runAutonomous();
+    
+
+    
+
+    if(r1){
+      claw.spin(forward,100,percent);
+    }
+    else if(r2){
+      claw.spin(reverse,100,percent);
+    }
+    else{
+      claw.setStopping(coast);
+      claw.stop();
     }
 
-    if (l1 && !armresetting){
+    if (l1){
       lift.spin(forward,200,rpm);
     }
-    else if (l2 && !armresetting){
-      lift.spin(reverse,200,rpm);
-      clawreverse = false;
-    }
-    else if ( (l1 || l2) && armresetting){
-      armresetting = false;
-    }
-    else if (armresetting){
-
+    else if (l2 && lift.position(degrees)>0){
+      lift.spin(reverse,125,rpm);
     }
     else{
       lift.stop();
     }
 
-    if(r1){
-      clawreverse = false;
-      claw.spin(forward,100,percent);
-    }
-    else if(clawreverse || abs(roller.velocity(percent))>5 ){
-      claw.spin(reverse,100,percent);
+    if(r2){
+      roller.spin(forward,100,percent);
     }
     else{
-      claw.stop();
+      roller.stop();
     }
-
-    toggleLoop(r2, button_y, false);
     
     
   }

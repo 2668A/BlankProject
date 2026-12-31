@@ -4,7 +4,6 @@
 
 vex::color targetColor;
 double targetSpeed;
-bool toggleRunning = false;
 
 
 void toggleTask(){
@@ -19,7 +18,6 @@ void toggleTask(){
     }
     roller.stop();
     ToggleSensor.setLight(ledState::off);
-    toggleRunning = false;
     
 
 }
@@ -31,42 +29,34 @@ void autoToggle(vex::color Target, double speed) {
     thread toggl = thread(toggleTask);
 }
 
-void toggleLoop(bool r2, bool button_y, bool button_a){
-    if(r2){
+void toggleLoop(int togglestate){
+
+    if(togglestate == 1){
       roller.spin(forward,100,percent);
     }
-    else if(button_y){
+    else if(togglestate == 2){
       roller.spin(reverse, 100, percent);
     }
-    else if(!toggleRunning){
+    else if(togglestate == 0){
       roller.stop();
-    }
-
-    if(button_a){
-      toggleRunning = true;
-      autoToggle(vex::color::red, 500);
     }
 }
 
-// void toTarget(double targetPosition) {
-//     liftPID.setTarget(targetPosition);
-//     thread lifter = thread(liftLoop);
-//     //lift.stop();
-// }
-
-// void liftLoop() {
-//     while(!liftPID.targetArrived()) {
-//         lift.spin(forward, liftPID.update(lift.position(degrees)), voltageUnits::volt);
-//         wait(10, msec);
-//     }
-//     lift.stop();
-// }
-
-// void toTargetBlocking(double targetPosition) {
-//     liftPID.setTarget(targetPosition);
-//     while(!liftPID.targetArrived()){
-//         lift.spin(forward, liftPID.update(lift.position(degrees)), voltageUnits::volt);
-//         wait(10, msec);
-//     }
-//     lift.stop();
-// }
+void clawLoop(int clawstate){
+  if(clawstate == 1){
+    //intaking
+    claw.spin(forward,100,percent);
+  }
+  else if (clawstate == 2){
+    //activating hold
+    claw.spinToPosition(-55, degrees, false);
+    clawstate = 3;
+  }
+  else if (clawstate == 3){
+    claw.setStopping(hold);
+    claw.stop();
+  }
+  else{
+    claw.stop();
+  }
+}

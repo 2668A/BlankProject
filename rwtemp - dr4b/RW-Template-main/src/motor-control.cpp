@@ -818,7 +818,8 @@ void trackXYOdomWheel() {
       local_polar_angle_rad = atan2(delta_local_y_in, delta_local_x_in);
     }
     double polar_radius_in = sqrt(pow(delta_local_x_in, 2) + pow(delta_local_y_in, 2));
-    double polar_angle_rad = local_polar_angle_rad - heading_rad - (delta_heading_rad / 2);
+    // double polar_angle_rad = local_polar_angle_rad - heading_rad - (delta_heading_rad / 2);
+    double polar_angle_rad = local_polar_angle_rad - heading_rad + (delta_heading_rad / 2.0);
 
     x_pos += polar_radius_in * cos(polar_angle_rad);
     y_pos += polar_radius_in * sin(polar_angle_rad);
@@ -1360,14 +1361,14 @@ void swingpower(double leftpower, double rightpower, double heading, double time
 void driveWhile(double motorpower, double distance, vex::distance dsensor){
   if(dsensor.objectDistance(mm)>distance){
     driveChassis(motorpower,motorpower);
-    while(!(dsensor.objectDistance(mm)<distance+20 && dsensor.objectDistance(mm)>distance-20)){
+    while(!(dsensor.objectDistance(mm)<distance+10 && dsensor.objectDistance(mm)>distance-10)){
       wait(5,msec);
     }
     driveChassis(0,0);
   }   
-  else if(!(dsensor.objectDistance(mm)<distance+20 && dsensor.objectDistance(mm)>distance-20)){
+  else if(dsensor.objectDistance(mm)<distance){  
     driveChassis(-motorpower,-motorpower);
-    while(dsensor.objectDistance(mm)<distance){
+    while(!(dsensor.objectDistance(mm)<distance+10 && dsensor.objectDistance(mm)>distance-10)){
       wait(5,msec);
     }
     driveChassis(0,0);

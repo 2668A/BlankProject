@@ -46,7 +46,7 @@ motor claw = motor(PORT15, ratio18_1, true);
 optical ToggleSensor = optical(PORT16);
 
 //distance front = distance(PORT4);
-//distance rear = distance(PORT5);
+distance clawdist = distance(PORT4);
 
 //optical wingsensor = optical(PORT14);
 
@@ -83,11 +83,11 @@ bool using_vertical_tracker = true;   // Set to true if a vertical tracking whee
 // IGNORE THESE IF YOU ARE NOT USING TRACKING WHEELS
 // These comments are in the perspective of a top down view of the robot when the robot is facing vertical
 // Vertical distance from the center of the bot to the horizontal tracking wheel (in inches, positive is when the wheel is behind the center)
-double horizontal_tracker_dist_from_center = -2.75;
+double horizontal_tracker_dist_from_center = 4.25;
 // Horizontal distance from the center of the bot to the vertical tracking wheel (in inches, positive is when the wheel is to the right of the center)
-double vertical_tracker_dist_from_center = 0.2;
-double horizontal_tracker_diameter = 2.75; // Diameter of the horizontal tracker wheel (in inches)
-double vertical_tracker_diameter = 2.75; // Diameter of the vertical tracker wheel (in inches)
+double vertical_tracker_dist_from_center = -0.5;
+double horizontal_tracker_diameter = 2.00; // Diameter of the horizontal tracker wheel (in inches)
+double vertical_tracker_diameter = 2.00; // Diameter of the vertical tracker wheel (in inches)
 
 
 
@@ -102,7 +102,7 @@ bool heading_correction = true; // Use heading correction when the bot is statio
 bool dir_change_start = true;   // Less accel/decel due to expecting direction change at start of movement
 bool dir_change_end = true;     // Less accel/decel due to expecting direction change at end of movement
 
-double min_output = 4; // Minimum output voltage to motors while chaining movements
+double min_output = 2; // Minimum output voltage to motors while chaining movements
 
 // Maximum allowed change in voltage output per 10 msec during movement
 double max_slew_accel_fwd = 20;
